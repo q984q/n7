@@ -1,0 +1,211 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #f4f2ed;
+    --fg-ink: #0b0f14;
+    --accent-track: #b0341a;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(11, 15, 20, 0.28) transparent;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--fg-ink);
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 3px solid #b0341a;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  ::selection {
+    background-color: #b0341a;
+    color: #ffffff;
+  }
+
+  /* Аккуратный фирменный скроллбар страницы (WebKit / Blink) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(11, 15, 20, 0.24);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #b0341a;
+  }
+}
+
+/* Shared visual primitives for catalog cards and lead forms. */
+@layer components {
+  .n7-card {
+    @apply flex w-full flex-col overflow-hidden rounded-[20px] bg-white ring-1 ring-ink/[0.08] shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:ring-ink/20 hover:shadow-elevated;
+  }
+
+  .n7-card-image {
+    @apply relative m-2 aspect-[4/3] overflow-hidden rounded-[14px] bg-canvas;
+  }
+
+  .n7-form-label {
+    @apply block text-sm font-bold text-ink/80;
+  }
+
+  .n7-form-field {
+    @apply w-full rounded-xl bg-canvas px-4 text-base font-medium text-ink placeholder:text-ink/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-track transition-colors;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Скрытый скроллбар с сохранением плавного свайпа */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Тонкий светлый скроллбар для таблиц, списков и модальных окон */
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(11, 15, 20, 0.24) rgba(11, 15, 20, 0.04);
+    -webkit-overflow-scrolling: touch;
+  }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(11, 15, 20, 0.04);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(11, 15, 20, 0.24);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #b0341a;
+  }
+
+  /* Тонкий тёмный скроллбар для парящих островов и мобильной шторки */
+  .dark-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.26) rgba(255, 255, 255, 0.05);
+    -webkit-overflow-scrolling: touch;
+  }
+  .dark-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .dark-scrollbar::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 9999px;
+  }
+  .dark-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.26);
+    border-radius: 9999px;
+  }
+  .dark-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #b0341a;
+  }
+}
+
+/* Subtle architectural grid background for engineering sections */
+.bg-blueprint-dark {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-blueprint-light {
+  background-image: linear-gradient(
+      to right,
+      rgba(11, 15, 20, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(11, 15, 20, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Бегущая строка сертификатов (Sulunur-style) */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Clean print styles for Commercial Proposal (КП) & Estimate */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
