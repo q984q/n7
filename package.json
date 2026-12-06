@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint src --ext .ts,.tsx",
     "test:critical": "node scripts/test-critical.mjs",
-    "test:browser": "node scripts/test-browser.mjs"
+    "test:browser": "node scripts/test-browser.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:pages": "node scripts/test-pages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",

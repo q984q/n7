@@ -20,7 +20,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: node scripts/build-pages.mjs
+      - run: npm run build:pages
+      - name: Test static site in Chromium
+        run: CHROMIUM_EXECUTABLE_PATH="$(command -v google-chrome)" npm run test:pages
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
